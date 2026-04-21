@@ -1,0 +1,30 @@
+workflows:
+  android-release:
+    name: TVale - Android Build
+    max_build_duration: 30
+
+    environment:
+      flutter: 3.22.0
+      java: 17
+
+    scripts:
+      - name: Instalar dependências
+        script: flutter pub get
+
+      - name: Build APK
+        script: |
+          flutter build apk \
+            --release \
+            --target-platform android-arm64 \
+            -o tvale.apk
+
+    artifacts:
+      - tvale.apk
+
+    publishing:
+      email:
+        recipients:
+          - seu@email.com        # ← troque pelo seu email
+        notify:
+          success: true
+          failure: true
